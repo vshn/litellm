@@ -1,64 +1,67 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    "config:recommended",
-    "helpers:pinGitHubActionDigestsToSemver",
+    'config:recommended',
+    'helpers:pinGitHubActionDigestsToSemver',
   ],
-  "minimumReleaseAge": "14 days",
-  "customManagers": [
+  minimumReleaseAge: '14 days',
+  customManagers: [
     {
-      "customType": "regex",
-      "managerFilePatterns": ["/./"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Za-z_]+[=:]\\s*\"?(?<currentValue>v?[0-9][\\w.-]*)(@(?<currentDigest>[a-z0-9:]*))\"?"
+      customType: 'regex',
+      managerFilePatterns: [
+        '/./',
       ],
-    }
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\n\\s*[A-Za-z_]+[=:]\\s*"?(?<currentValue>v?[0-9][\\w.-]*)(@(?<currentDigest>[a-z0-9:]*))"?',
+      ],
+    },
   ],
-  "packageRules": [
+  packageRules: [
     {
-      "matchUpdateTypes": "patch",
-      "labels": [
-        "renovate",
-        "dependency",
-        "bump:patch",
+      matchUpdateTypes: 'patch',
+      labels: [
+        'renovate',
+        'dependency',
+        'bump:patch',
       ],
     },
     {
-      "matchUpdateTypes": "minor",
-      "labels": [
-        "renovate",
-        "dependency",
-        "bump:minor",
+      matchUpdateTypes: 'minor',
+      labels: [
+        'renovate',
+        'dependency',
+        'bump:minor',
       ],
     },
     {
-      "matchUpdateTypes": "major",
-      "labels": [
-        "renovate",
-        "dependency",
-        "bump:major",
+      matchUpdateTypes: 'major',
+      labels: [
+        'renovate',
+        'dependency',
+        'bump:major',
       ],
     },
     {
-      "matchFileNames": [
-        "/\\.github/.*/",
-        "/scripts/.*/",
+      matchFileNames: [
+        '/\\.github/.*/',
+        '/scripts/.*/',
       ],
-      "labels": [
-        "renovate",
-        "dependency",
+      labels: [
+        'renovate',
+        'dependency',
       ],
     },
     {
-      "matchDepNames": [
-        "ghcr.io/berriai/litellm",
-        "litellm-helm",
+      matchDepNames: [
+        'ghcr.io/berriai/litellm',
+        'litellm-helm',
       ],
-      "groupName": "litellm",
-      "internalChecksFilter": "flexible",
-      "group": {
-        "branchPrefix": "litellm-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
-      }
-    }
+      groupName: 'litellm',
+      internalChecksFilter: 'flexible',
+      group: {
+        branchPrefix: 'litellm-',
+        additionalBranchPrefix: '{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
+      },
+    },
   ],
 }
