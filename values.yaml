@@ -22,7 +22,7 @@ litellm:
     repository: ghcr.io/berriai/litellm
     pullPolicy: IfNotPresent
     # renovate: datasource=docker depName=ghcr.io/berriai/litellm
-    tag: "v1.109.1@sha256:11175975a3093e05e92faee2fe2fe3412a3ae2fcaa849eb0fe25d5f0d8bcb2e9"
+    tag: "1.113.1@sha256:e66ca4822ce39747f4e27137370bc426d49432d5f0097ea23dfc4aafa4980aab"
   ingress:
     enabled: false
   serviceAccount:
