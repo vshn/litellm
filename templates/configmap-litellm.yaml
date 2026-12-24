@@ -126,12 +126,54 @@ data:
 {{- end }}
       fallbacks:
 {{- range $model := .Values.wrapperProxyConfigMap.opencodeModels }}
+        - "opencode/{{ $model.opencode_model }}":
+{{- range $model.fallback_models }}
+            - {{ . | quote }}
+{{- end }}
         - "public/opencode/{{ $model.opencode_model }}":
 {{- range $model.fallback_models }}
             - {{ . | quote }}
 {{- end }}
 {{- end }}
-        - "public/chat":
+        - "chat":
+            - "public/opencode/deepseek-v4.1-flash"
+            - "public/opencode/glm-5.3-flash"
+            - "public/opencode/qwen-3.8-flash"
+            - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
+            - "public/openrouter-fallback/qwen/qwen3.8-flash"
+        - "chat+thinking":
+            - "public/opencode/deepseek-v4-pro"
+            - "public/opencode/glm-5.3"
+            - "public/opencode/qwen-3.8"
+            - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0813"
+            - "public/openrouter-fallback/z-ai/glm-5.3"
+        - "web-research":
+            - "public/opencode/kimi-k2.7-code"
+            - "public/opencode/minimax-m3.1-flash"
+            - "public/openrouter-fallback/deepseek/deepseek-v3.1"
+            - "public/openrouter-fallback/deepseek/deepseek-v3.2"
+        - "fast":
+            - "public/openrouter/deepseek/deepseek-v3.2"
+        - "coding":
+            - "public/opencode/deepseek-v4.1-flash"
+            - "public/opencode/glm-5.3-flash"
+            - "public/opencode/qwen-3.8-flash"
+            - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
+            - "public/openrouter-fallback/qwen/qwen3.8-flash"
+        - "coding+thinking":
+            - "public/opencode/deepseek-v4-pro"
+            - "public/opencode/glm-5.3"
+            - "public/opencode/qwen-3.8"
+            - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0813"
+            - "public/openrouter-fallback/z-ai/glm-5.3"
+        - "complex-coding":
+            - "public/opencode/kimi-k3"
+            - "public/opencode/kimi-k3.1-pro"
+            - "public/openrouter-fallback/moonshotai/kimi-k3"
+        - "embedding":
+            - "public/openrouter/openai/text-embedding-3-small:batch"
+            - "public/openrouter-fallback/openai/text-embedding-ada-002"
+        - "chat":
             - "public/opencode/deepseek-v4.1-flash"
             - "public/opencode/glm-5.3-flash"
             - "public/opencode/qwen-3.8-flash"
