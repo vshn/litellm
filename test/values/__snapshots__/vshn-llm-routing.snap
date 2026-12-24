@@ -375,8 +375,6 @@ data:
         - "public/opencode/deepseek-v4-pro":
             - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0813"
             - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0423"
-        - "public/opencode/hy4-preview":
-        - "public/opencode/hy3":
         - "public/chat":
             - "public/opencode/deepseek-v4.1-flash"
             - "public/opencode/glm-5.3-flash"

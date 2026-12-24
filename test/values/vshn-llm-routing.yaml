@@ -220,10 +220,6 @@ wrapperProxyConfigMap:
       fallback_models:
       - public/openrouter-fallback/deepseek/deepseek-v4-pro-0813
       - public/openrouter-fallback/deepseek/deepseek-v4-pro-0423
-    - opencode_model: hy4-preview
-      fallback_models: []
-    - opencode_model: hy3
-      fallback_models: []
 env:
   INGRESS_HOSTS: a,b
   OPENCODE_1_API_KEY: test1
