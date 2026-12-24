@@ -77,8 +77,6 @@ data:
       callbacks:
       - prometheus
       check_provider_endpoint: false
-      default_user_budget_duration: 1mo
-      default_user_max_budget: 80
       log_raw_request_response: false
       require_auth_for_metrics_endpoint: false
       success_callback:
