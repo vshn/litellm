@@ -272,6 +272,17 @@ data:
       - model_name: "public/opencode/*"
         litellm_params:
           model: "opencode_go/*"
+          api_key: "os.environ/OPENCODE_3_API_KEY"
+          extra_headers:
+            x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
+          access_groups:
+            - "public"
+      # for api key rotation without downtime
+      - model_name: "public/opencode/*"
+        litellm_params:
+          model: "opencode_go/*"
           api_key: "os.environ/OPENCODE_4_API_KEY"
           extra_headers:
             x-opencode-session: litellm
@@ -290,17 +301,6 @@ data:
           cooldown_time: 3600
           access_groups:
             - "public"
-      - model_name: "public/opencode-fallback/*"
-        litellm_params:
-          model: "opencode_go/*"
-          api_key: "os.environ/OPENCODE_3_API_KEY"
-          extra_headers:
-            x-opencode-session: litellm
-        model_info:
-          cooldown_time: 3600
-          access_groups:
-            - "public"
-
     router_settings:
       max_fallbacks: 10
       model_group_alias:
@@ -331,80 +331,56 @@ data:
       fallbacks:
         - "public/opencode/glm-5.3-flash":
             - "public/openrouter-fallback/z-ai/glm-5.3-flash"
-            - "public/opencode-fallback/glm-5.3-flash"
         - "public/opencode/glm-5.3":
             - "public/openrouter-fallback/z-ai/glm-5.3"
-            - "public/opencode-fallback/glm-5.3"
         - "public/opencode/glm-5.2":
             - "public/openrouter-fallback/z-ai/glm-5.2"
-            - "public/opencode-fallback/glm-5.2"
         - "public/opencode/gpt-5.6-luna":
             - "public/openrouter-fallback/openai/gpt-5.6-luna"
-            - "public/opencode-fallback/gpt-5.6-luna"
         - "public/opencode/gpt-6-luna":
             - "public/openrouter-fallback/openai/gpt-6-luna"
-            - "public/opencode-fallback/gpt-6-luna"
         - "public/opencode/claude-haiku-5-5":
             - "public/openrouter-fallback/anthropic/claude-haiku-5.5"
-            - "public/opencode-fallback/claude-haiku-5-5"
         - "public/opencode/gemini-4-argon":
             - "public/openrouter-fallback/google/gemini-4-argon"
-            - "public/opencode-fallback/gemini-4-argon"
         - "public/opencode/kimi-k3.1-pro":
             - "public/openrouter-fallback/moonshotai/kimi-k3.1-pro"
-            - "public/opencode-fallback/kimi-k3.1-pro"
         - "public/opencode/kimi-k3":
             - "public/openrouter-fallback/moonshotai/kimi-k3"
-            - "public/opencode-fallback/kimi-k3"
         - "public/opencode/kimi-k2.7-code":
             - "public/openrouter-fallback/moonshotai/kimi-k2.7-code"
-            - "public/opencode-fallback/kimi-k2.7-code"
         - "public/opencode/longcat-2.0":
             - "public/openrouter-fallback/meituan/longcat-2.0"
-            - "public/opencode-fallback/longcat-2.0"
         - "public/opencode/step-5-preview":
             - "public/openrouter-fallback/stepfun/step-5-preview"
-            - "public/opencode-fallback/step-5-preview"
         - "public/opencode/beam-free":
             - "public/openrouter-fallback/reflection/beam-1.0-501b-a23b"
-            - "public/opencode-fallback/beam-free"
         - "public/opencode/mimo-v2.6-flash-free":
             - "public/openrouter-fallback/xiaomi/mimo-v2.6-flash"
-            - "public/opencode-fallback/mimo-v2.6-flash-free"
         - "public/opencode/minimax-m3.1-flash":
             - "public/openrouter-fallback/minimax/minimax-m3.1-flash"
-            - "public/opencode-fallback/minimax-m3.1-flash"
         - "public/opencode/minimax-m3":
             - "public/openrouter-fallback/minimax/minimax-m3"
-            - "public/opencode-fallback/minimax-m3"
         - "public/opencode/qwen3.8-max":
             - "public/openrouter-fallback/qwen/qwen3.8-max-0902"
             - "public/openrouter-fallback/qwen/qwen3.8-max-prime"
-            - "public/opencode-fallback/qwen3.8-max"
         - "public/opencode/qwen3.8-flash":
             - "public/openrouter-fallback/qwen/qwen3.8-flash"
-            - "public/opencode-fallback/qwen3.8-flash"
         - "public/opencode/qwen3.7-plus":
             - "public/openrouter-fallback/qwen/qwen3.7-plus"
-            - "public/opencode-fallback/qwen3.7-plus"
         - "public/opencode/deepseek-v4.1-flash":
             - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
-            - "public/opencode-fallback/deepseek-v4.1-flash"
         - "public/opencode/deepseek-v4-pro":
             - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0813"
             - "public/openrouter-fallback/deepseek/deepseek-v4-pro-0423"
-            - "public/opencode-fallback/deepseek-v4-pro"
         - "public/opencode/hy4-preview":
-            - "public/opencode-fallback/hy4-preview"
         - "public/opencode/hy3":
-            - "public/opencode-fallback/hy3"
         - "public/chat":
             - "public/opencode/deepseek-v4.1-flash"
             - "public/opencode/glm-5.3-flash"
             - "public/opencode/qwen-3.8-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "public/openrouter-fallback/qwen/qwen3.8-flash"
-            - "public/opencode-fallback/deepseek-v4.1-flash"
         - "public/chat+thinking":
             - "public/opencode/deepseek-v4-pro"
             - "public/opencode/glm-5.3"
@@ -416,7 +392,6 @@ data:
             - "public/opencode/minimax-m3.1-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v3.1"
             - "public/openrouter-fallback/deepseek/deepseek-v3.2"
-            - "public/opencode-fallback/kimi-k2.7-code"
         - "public/fast":
             - "public/openrouter/deepseek/deepseek-v3.2"
         - "public/coding":
@@ -425,7 +400,6 @@ data:
             - "public/opencode/qwen-3.8-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "public/openrouter-fallback/qwen/qwen3.8-flash"
-            - "public/opencode-fallback/deepseek-v4.1-flash"
         - "public/coding+thinking":
             - "public/opencode/deepseek-v4-pro"
             - "public/opencode/glm-5.3"
@@ -435,7 +409,6 @@ data:
         - "public/complex-coding":
             - "public/opencode/kimi-k3"
             - "public/opencode/kimi-k3.1-pro"
-            - "public/opencode-fallback/kimi-k3.1-pro"
             - "public/openrouter-fallback/moonshotai/kimi-k3"
         - "public/embedding":
             - "public/openrouter/openai/text-embedding-3-small:batch"

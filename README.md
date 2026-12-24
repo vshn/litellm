@@ -41,4 +41,4 @@ and that some common use cases work all the time,
 it is possible to define abstract model names like `chat` or `coding`.
 But then, all these fallbacks would lead to alerts.
 So the pattern for the "catchAll" fallbacks where it is really a problem when they fail is that
-they contain the word "fallback", e.g. `opencode-fallback/glm-5.3`.
+they contain the word "fallback", e.g. `openrouter-fallback/glm-5.3`.

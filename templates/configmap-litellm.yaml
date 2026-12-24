@@ -106,7 +106,7 @@ data:
 
 {{- range $i, $_ := until (20 | int) }}
 {{- $opencodeKey := printf "OPENCODE_%s_API_KEY" ($i | toString) }}
-{{- if and (ne $i 3) (hasKey $.Values.env $opencodeKey) }}
+{{- if hasKey $.Values.env $opencodeKey }}
       # for api key rotation without downtime
       - model_name: "public/opencode/*"
         litellm_params:
@@ -120,17 +120,6 @@ data:
             - "public"
 {{- end }}
 {{- end }}
-      - model_name: "public/opencode-fallback/*"
-        litellm_params:
-          model: "opencode_go/*"
-          api_key: "os.environ/OPENCODE_3_API_KEY"
-          extra_headers:
-            x-opencode-session: litellm
-        model_info:
-          cooldown_time: 3600
-          access_groups:
-            - "public"
-
     router_settings:
 {{- with $config.router_settings }}
 {{ toYaml . | indent 6 }}
@@ -141,7 +130,6 @@ data:
 {{- range $model.fallback_models }}
             - {{ . | quote }}
 {{- end }}
-            - "public/opencode-fallback/{{ $model.opencode_model }}"
 {{- end }}
         - "public/chat":
             - "public/opencode/deepseek-v4.1-flash"
@@ -149,7 +137,6 @@ data:
             - "public/opencode/qwen-3.8-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "public/openrouter-fallback/qwen/qwen3.8-flash"
-            - "public/opencode-fallback/deepseek-v4.1-flash"
         - "public/chat+thinking":
             - "public/opencode/deepseek-v4-pro"
             - "public/opencode/glm-5.3"
@@ -161,7 +148,6 @@ data:
             - "public/opencode/minimax-m3.1-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v3.1"
             - "public/openrouter-fallback/deepseek/deepseek-v3.2"
-            - "public/opencode-fallback/kimi-k2.7-code"
         - "public/fast":
             - "public/openrouter/deepseek/deepseek-v3.2"
         - "public/coding":
@@ -170,7 +156,6 @@ data:
             - "public/opencode/qwen-3.8-flash"
             - "public/openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "public/openrouter-fallback/qwen/qwen3.8-flash"
-            - "public/opencode-fallback/deepseek-v4.1-flash"
         - "public/coding+thinking":
             - "public/opencode/deepseek-v4-pro"
             - "public/opencode/glm-5.3"
@@ -180,7 +165,6 @@ data:
         - "public/complex-coding":
             - "public/opencode/kimi-k3"
             - "public/opencode/kimi-k3.1-pro"
-            - "public/opencode-fallback/kimi-k3.1-pro"
             - "public/openrouter-fallback/moonshotai/kimi-k3"
         - "public/embedding":
             - "public/openrouter/openai/text-embedding-3-small:batch"
