@@ -457,7 +457,7 @@ data:
         - "embedding":
             - "public/openrouter/openai/text-embedding-3-small:batch"
             - "public/openrouter-fallback/openai/text-embedding-ada-002"
-        - "chat":
+        - "public/chat":
             - "public/opencode/deepseek-v4.1-flash"
             - "public/opencode/glm-5.3-flash"
             - "public/opencode/qwen-3.8-flash"
