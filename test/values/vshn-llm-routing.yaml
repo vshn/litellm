@@ -20,8 +20,6 @@ litellm:
     litellm_settings:
       # it seems litellm strips the whole path of api_base for model discovery and sends the request to <host>/models
       # this is unusable.
-      default_user_max_budget: 80
-      default_user_budget_duration: "1mo"
       check_provider_endpoint: false
     router_settings:
       max_fallbacks: 10
