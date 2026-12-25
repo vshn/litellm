@@ -7,7 +7,7 @@ type: application
 version: 0.1.1
 
 # renovate: datasource=docker depName=ghcr.io/berriai/litellm
-appVersion: "1.112.3@sha256:316c6ca078b508527a05db43293262aef49b13b1e018259c7628bfc9f5c25799"
+appVersion: "1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
 
 dependencies:
   - name: litellm-helm
